@@ -1,0 +1,29 @@
+{
+  "tables": [
+    {
+      "TABLE_NAME": "EMERGENCY_REQUEST"
+    },
+    {
+      "TABLE_NAME": "POLICE_STATION"
+    }
+  ],
+  "sequences": [
+    {
+      "SEQUENCE_NAME": "SOS_SEQ"
+    },
+    {
+      "SEQUENCE_NAME": "STATION_SEQ"
+    }
+  ],
+  "columns": [
+    {
+      "COLUMN_NAME": "SOS_ID"
+    },
+    {
+      "COLUMN_NAME": "CITIZEN_ID"
+    },
+    {
+      "COLUMN_NAME": "TIME"
+    }
+  ]
+}

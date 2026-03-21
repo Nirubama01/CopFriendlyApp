@@ -1,0 +1,13 @@
+{
+  "name": "cop-friendly-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "client": "npm --prefix client run dev",
+    "server": "npm --prefix server start",
+    "dev": "npm run server --silent & npm run client --silent"
+  },
+  "dependencies": {
+    "oracledb": "^6.10.0"
+  }
+}
