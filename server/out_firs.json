@@ -1,0 +1,38 @@
+[
+  {
+    "FIR_ID": 3,
+    "COMPLAINT_ID": 21,
+    "CITIZEN_ID": null,
+    "CITIZEN_NAME": null,
+    "COMPLAINT_TYPE": "dvb",
+    "COMPLAINT_STATUS": "FIR Registered",
+    "OFFICER_ID": null,
+    "OFFICER_NAME": null,
+    "FIR_DATE": "2026-03-21T15:30:22.763Z",
+    "FIR_DETAILS": "jdihg"
+  },
+  {
+    "FIR_ID": 2,
+    "COMPLAINT_ID": 2,
+    "CITIZEN_ID": null,
+    "CITIZEN_NAME": null,
+    "COMPLAINT_TYPE": "sfe",
+    "COMPLAINT_STATUS": "FIR Registered",
+    "OFFICER_ID": null,
+    "OFFICER_NAME": null,
+    "FIR_DATE": "2026-03-21T15:30:16.321Z",
+    "FIR_DETAILS": "vgag"
+  },
+  {
+    "FIR_ID": 1,
+    "COMPLAINT_ID": 1,
+    "CITIZEN_ID": null,
+    "CITIZEN_NAME": null,
+    "COMPLAINT_TYPE": "Theft",
+    "COMPLAINT_STATUS": "FIR Registered",
+    "OFFICER_ID": null,
+    "OFFICER_NAME": null,
+    "FIR_DATE": "2026-03-21T15:30:07.607Z",
+    "FIR_DETAILS": "fdn"
+  }
+]

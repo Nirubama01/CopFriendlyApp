@@ -49,6 +49,7 @@ function AdminDashboard() {
   const [officers, setOfficers] = useState([]);
   const [complaints, setComplaints] = useState([]);
   const [firs, setFirs] = useState([]);
+  const [citizens, setCitizens] = useState([]);
 
   const [stationForm, setStationForm] = useState({
     mode: 'add', // 'add' | 'edit'
@@ -81,12 +82,14 @@ function AdminDashboard() {
         reportsRes,
         complaintsRes,
         firsRes,
+        citizensRes,
       ] = await Promise.all([
         axios.get('/api/admin/officers', authHeaders),
         axios.get('/api/admin/stations', authHeaders),
         axios.get('/api/admin/reports', authHeaders),
         axios.get('/api/admin/complaints', authHeaders),
         axios.get('/api/admin/firs', authHeaders),
+        axios.get('/api/admin/citizens', authHeaders),
       ]);
 
       setOfficers(officersRes.data);
@@ -94,6 +97,7 @@ function AdminDashboard() {
       setReports(reportsRes.data);
       setComplaints(complaintsRes.data);
       setFirs(firsRes.data);
+      setCitizens(citizensRes.data);
     } catch (err) {
       setMessage({
         type: 'danger',
@@ -115,7 +119,7 @@ function AdminDashboard() {
       {
         label: 'Complaints by Status',
         data: reports.complaints.map((c) => c.COUNT),
-        backgroundColor: 'rgba(58,134,255,0.6)',
+        backgroundColor: 'rgba(92,58,33,0.6)',
       },
     ],
   };
@@ -228,6 +232,22 @@ function AdminDashboard() {
       setMessage({
         type: 'danger',
         text: err.response?.data?.message || 'Could not delete officer',
+      });
+      setLoading(false);
+    }
+  };
+
+  const deleteCitizen = async (id) => {
+    if (!confirm('Are you sure you want to delete this citizen? Their complaints and SOS requests will lose the associated name.')) return;
+    setLoading(true);
+    try {
+      await axios.delete(`/api/admin/citizen/${id}`, authHeaders);
+      setMessage({ type: 'success', text: 'Citizen deleted successfully' });
+      fetchAll();
+    } catch (err) {
+      setMessage({
+        type: 'danger',
+        text: err.response?.data?.message || 'Could not delete citizen',
       });
       setLoading(false);
     }
@@ -556,7 +576,9 @@ function AdminDashboard() {
           {filteredComplaints.map((c) => (
             <div key={c.COMPLAINT_ID} className="table-row">
               <span>{c.COMPLAINT_ID}</span>
-              <span>{c.CITIZEN_NAME}</span>
+              <span>
+                {c.CITIZEN_NAME}
+              </span>
               <span>{c.COMPLAINT_TYPE}</span>
               <span className={`status-pill status-${statusKey(c.STATUS)}`}>{c.STATUS}</span>
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -589,13 +611,46 @@ function AdminDashboard() {
           {filteredFirs.map((f) => (
             <div key={f.FIR_ID} className="table-row">
               <span>{f.FIR_ID}</span>
-              <span>{f.CITIZEN_NAME}</span>
+              <span>
+                {f.CITIZEN_NAME}
+              </span>
               <span>{f.OFFICER_NAME}</span>
               <span>{f.FIR_DATE ? String(f.FIR_DATE).slice(0, 10) : ''}</span>
               <span className={`status-pill status-${statusKey(f.COMPLAINT_STATUS)}`}>{f.COMPLAINT_STATUS}</span>
             </div>
           ))}
           {filteredFirs.length === 0 && !loading && <p className="muted-text">No matching FIR records.</p>}
+        </div>
+      </Card>
+
+      <Card title="Manage Citizens" subtitle="View and delete registered citizens" accent="Danger">
+        <div className="table">
+          <div className="table-header">
+            <span>ID</span>
+            <span>Name</span>
+            <span>Phone</span>
+            <span>Address</span>
+            <span>Actions</span>
+          </div>
+          {citizens.map((c) => (
+            <div key={c.CITIZEN_ID || c.id} className="table-row">
+              <span>{c.CITIZEN_ID || c.id}</span>
+              <span>{c.NAME || c.name}</span>
+              <span>{c.PHONE || c.phone}</span>
+              <span>{c.ADDRESS || c.address}</span>
+              <span className="action-cell">
+                <button
+                  className="danger-btn"
+                  type="button"
+                  onClick={() => deleteCitizen(c.CITIZEN_ID || c.id)}
+                  disabled={loading}
+                >
+                  Delete
+                </button>
+              </span>
+            </div>
+          ))}
+          {citizens.length === 0 && !loading && <p className="muted-text">No citizens registered.</p>}
         </div>
       </Card>
     </div>

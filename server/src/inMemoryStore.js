@@ -41,6 +41,48 @@ async function loginCitizen({ phone, password }) {
   return citizen;
 }
 
+function listCitizens() {
+  return Array.from(state.citizensById.values()).sort((a, b) => a.id - b.id);
+}
+
+function deleteCitizen(citizenId) {
+  const id = Number(citizenId);
+  if (!state.citizensById.has(id)) return false;
+  
+  const citizen = state.citizensById.get(id);
+
+  // 1. Delete their FIRs
+  const complaintsToDelete = new Set();
+  for (const c of state.complaintsById.values()) {
+    if (c.citizenId === id) {
+      complaintsToDelete.add(c.complaintId);
+    }
+  }
+  for (const f of state.firsById.values()) {
+    if (complaintsToDelete.has(f.complaintId)) {
+      state.firsById.delete(f.firId);
+    }
+  }
+
+  // 2. Delete their Complaints
+  for (const cid of complaintsToDelete) {
+    state.complaintsById.delete(cid);
+  }
+
+  // 3. Delete SOS Requests
+  for (const s of state.sosById.values()) {
+    if (s.citizenId === id) {
+      state.sosById.delete(s.sosId);
+    }
+  }
+
+  // 4. Delete Citizen
+  state.citizensByPhone.delete(citizen.phone);
+  state.citizensById.delete(id);
+  
+  return true;
+}
+
 function createComplaint({ citizenId, complaintType, details }) {
   const complaintId = state.nextComplaintId++;
   const createdAt = new Date().toISOString();
@@ -340,6 +382,8 @@ function updateFirStatus({ firId, officerId, status }) {
 module.exports = {
   registerCitizen,
   loginCitizen,
+  listCitizens,
+  deleteCitizen,
   createComplaint,
   listComplaintsByCitizenId,
   sendSOS,

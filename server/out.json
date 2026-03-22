@@ -1,0 +1,29 @@
+[
+  {
+    "COMPLAINT_ID": 21,
+    "CITIZEN_ID": null,
+    "CITIZEN_NAME": null,
+    "COMPLAINT_TYPE": "dvb",
+    "STATUS": "FIR Registered",
+    "DETAILS": "ftn",
+    "CREATED_AT": "2026-03-21T14:57:02.608Z"
+  },
+  {
+    "COMPLAINT_ID": 2,
+    "CITIZEN_ID": null,
+    "CITIZEN_NAME": null,
+    "COMPLAINT_TYPE": "sfe",
+    "STATUS": "FIR Registered",
+    "DETAILS": "grgg",
+    "CREATED_AT": "2026-03-21T14:37:46.640Z"
+  },
+  {
+    "COMPLAINT_ID": 1,
+    "CITIZEN_ID": null,
+    "CITIZEN_NAME": null,
+    "COMPLAINT_TYPE": "Theft",
+    "STATUS": "FIR Registered",
+    "DETAILS": "fwgr",
+    "CREATED_AT": "2026-03-21T13:51:28.652Z"
+  }
+]

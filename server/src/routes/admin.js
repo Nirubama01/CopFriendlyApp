@@ -15,6 +15,8 @@ const {
   getReports,
   listAllComplaints,
   listAllFirs,
+  listCitizens,
+  deleteCitizen,
 } = require('../inMemoryStore');
 
 const router = express.Router();
@@ -208,13 +210,13 @@ router.get('/complaints', auth('admin'), async (req, res) => {
       `SELECT
          c.Complaint_ID,
          c.Citizen_ID,
-         ci.Name as Citizen_Name,
+         NVL(ci.Name, '(Deleted User)') as Citizen_Name,
          c.Complaint_Type,
          c.Status,
          c.Details,
          c.Created_At
        FROM Complaint c
-       JOIN Citizen ci ON c.Citizen_ID = ci.Citizen_ID
+       LEFT JOIN Citizen ci ON c.Citizen_ID = ci.Citizen_ID
        ORDER BY c.Created_At DESC`
     );
     res.json(result.rows);
@@ -234,7 +236,7 @@ router.get('/firs', auth('admin'), async (req, res) => {
          f.FIR_ID,
          f.Complaint_ID,
          c.Citizen_ID,
-         ci.Name as Citizen_Name,
+         NVL(ci.Name, '(Deleted User)') as Citizen_Name,
          c.Complaint_Type,
          c.Status as Complaint_Status,
          f.Officer_ID,
@@ -242,8 +244,8 @@ router.get('/firs', auth('admin'), async (req, res) => {
          f.FIR_Date,
          f.Details as FIR_Details
        FROM FIR f
-       JOIN Complaint c ON f.Complaint_ID = c.Complaint_ID
-       JOIN Citizen ci ON c.Citizen_ID = ci.Citizen_ID
+       LEFT JOIN Complaint c ON f.Complaint_ID = c.Complaint_ID
+       LEFT JOIN Citizen ci ON c.Citizen_ID = ci.Citizen_ID
        LEFT JOIN Police_Officer o ON f.Officer_ID = o.Officer_ID
        ORDER BY f.FIR_Date DESC`
     );
@@ -315,6 +317,39 @@ router.delete('/officer/:id', auth('admin'), async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Could not delete officer' });
+  }
+});
+
+router.get('/citizens', auth('admin'), async (req, res) => {
+  try {
+    if (!isOracleConfigured()) {
+      return res.json(listCitizens());
+    }
+    const result = await query(
+      `SELECT Citizen_ID, Name, Phone, Address FROM Citizen ORDER BY Citizen_ID`
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not fetch citizens' });
+  }
+});
+
+router.delete('/citizen/:id', auth('admin'), async (req, res) => {
+  const { id } = req.params;
+  try {
+    if (!isOracleConfigured()) {
+      const ok = deleteCitizen(id);
+      if (!ok) return res.status(404).json({ message: 'Citizen not found' });
+      return res.json({ message: 'Citizen deleted' });
+    }
+    // Database cascades will take care of Complaints, FIRs, Emergency Requests.
+    const cid = Number(id);
+    await query(`DELETE FROM Citizen WHERE Citizen_ID = :id`, { id: cid });
+    res.json({ message: 'Citizen deleted entirely' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Could not delete citizen' });
   }
 });
 

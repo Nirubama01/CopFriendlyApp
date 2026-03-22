@@ -1,0 +1,22 @@
+{
+  "citizens": [],
+  "complaints": [
+    {
+      "COMPLAINT_ID": 42,
+      "CITIZEN_ID": null,
+      "COMPLAINT_TYPE": "theft",
+      "STATUS": "FIR Registered",
+      "DETAILS": "I lost my handbag",
+      "CREATED_AT": "2026-03-21T17:00:26.037Z"
+    }
+  ],
+  "firs": [
+    {
+      "FIR_ID": 4,
+      "COMPLAINT_ID": 42,
+      "OFFICER_ID": 8,
+      "FIR_DATE": "2026-03-21T17:02:08.500Z",
+      "DETAILS": "Person's handbag missed yesterday"
+    }
+  ]
+}

@@ -5,7 +5,8 @@ CREATE TABLE Citizen (
   Name            VARCHAR2(100) NOT NULL,
   Phone           VARCHAR2(20) UNIQUE NOT NULL,
   Address         VARCHAR2(255),
-  PasswordHash    VARCHAR2(255) NOT NULL
+  PasswordHash    VARCHAR2(255) NOT NULL,
+  Is_Deleted      NUMBER(1) DEFAULT 0
 );
 
 CREATE TABLE Police_Station (
